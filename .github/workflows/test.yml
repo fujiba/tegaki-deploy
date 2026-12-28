@@ -1,0 +1,53 @@
+name: Test
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  functions:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      # Cloud Functions のランタイム（functions/gdrive-sync/package.json の engines）に合わせる
+      - uses: actions/setup-node@v7
+        with:
+          node-version: "20"
+          cache: npm
+          cache-dependency-path: |
+            package-lock.json
+            functions/gdrive-sync/package-lock.json
+
+      # --engine-strict: 依存の更新で動作に必要な Node のバージョンが上がったら、ここで落とす
+      - name: Install dependencies
+        run: |
+          npm ci --engine-strict
+          npm ci --engine-strict --prefix functions/gdrive-sync
+
+      # 関数にはテストがないので、依存を読み込んで関数を定義できるところまでを確かめる。
+      # firebase-admin や firebase-tools の更新で import や初期化が壊れたらここで落ちる
+      - name: Load functions
+        working-directory: functions/gdrive-sync
+        run: node -e "const f = require('./index.js'); console.log('exports:', Object.keys(f).join(', '))"
+
+      - name: Check script syntax
+        run: node --check scripts/generate-refresh-token.js
+
+  terraform:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: terraform
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: hashicorp/setup-terraform@v3
+
+      # 認証やstateは使わず、構文と型、プロバイダのスキーマとの整合だけを確かめる
+      - run: terraform init -backend=false -input=false
+      - run: terraform validate
