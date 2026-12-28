@@ -40,6 +40,11 @@ updates:
     cooldown:
       default-days: 7
     groups:
+      # google と google-beta は同じ版でそろえて使うものなので、major も含めて1本のPRで上げる
+      google-provider:
+        patterns:
+          - "hashicorp/google"
+          - "hashicorp/google-beta"
       terraform-minor-and-patch:
         applies-to: version-updates
         patterns:
