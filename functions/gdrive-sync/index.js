@@ -1,5 +1,5 @@
-const admin = require('firebase-admin')
-const { FieldValue } = require('firebase-admin/firestore')
+const { initializeApp } = require('firebase-admin/app')
+const { getFirestore, FieldValue } = require('firebase-admin/firestore')
 const crypto = require('crypto')
 const { google } = require('googleapis')
 const fs = require('fs-extra')
@@ -15,8 +15,8 @@ const { onTaskDispatched } = require('firebase-functions/v2/tasks')
 const { defineString, defineSecret } = require('firebase-functions/params')
 const { setGlobalOptions } = require('firebase-functions/v2')
 
-admin.initializeApp()
-const db = admin.firestore()
+initializeApp()
+const db = getFirestore()
 
 const serviceAccountEmailParam = defineString('SERVICE_ACCOUNT_EMAIL', {
   description: 'The service account email to run the functions with. e.g. deploy@<project-id>.iam.gserviceaccount.com'
