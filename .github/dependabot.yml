@@ -17,6 +17,13 @@ updates:
     cooldown:
       default-days: 7
     groups:
+      # firebase-admin を上げると firebase-functions と firebase-functions-test の
+      # peer dependency も合わせて上げる必要があるので、major も含めて1本のPRで上げる
+      firebase-sdk:
+        patterns:
+          - "firebase-admin"
+          - "firebase-functions"
+          - "firebase-functions-test"
       npm-minor-and-patch:
         applies-to: version-updates
         patterns:
