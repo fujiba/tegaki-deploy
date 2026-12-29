@@ -3,11 +3,11 @@ terraform {
     google-beta = {
       source                = "hashicorp/google-beta"
       configuration_aliases = [google-beta, google-beta.no_user_project_override]
-      version               = "~> 6.0"
+      version               = "~> 8.12"
     }
     google = {
       source  = "hashicorp/google"
-      version = "~> 6.0"
+      version = "~> 8.12"
     }
   }
 }
