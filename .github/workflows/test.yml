@@ -46,7 +46,7 @@ jobs:
     steps:
       - uses: actions/checkout@v7
 
-      - uses: hashicorp/setup-terraform@v3
+      - uses: hashicorp/setup-terraform@v4
 
       # 認証やstateは使わず、構文と型、プロバイダのスキーマとの整合だけを確かめる
       - run: terraform init -backend=false -input=false
