@@ -21,7 +21,7 @@
     "fs-extra": "^11.4.1",
     "googleapis": "^191.0.0",
     "iconv-lite": "^0.7.3",
-    "jschardet": "^3.1.4"
+    "jschardet": "^4.1.0"
   },
   "devDependencies": {
     "firebase-functions-test": "^4.0.0"
