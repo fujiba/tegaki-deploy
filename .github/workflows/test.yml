@@ -35,6 +35,11 @@ jobs:
         working-directory: functions/gdrive-sync
         run: node -e "const f = require('./index.js'); console.log('exports:', Object.keys(f).join(', '))"
 
+      # 文字コードの判定は jschardet の版で確信度が大きく変わるので、変換の要否をテストで押さえる
+      - name: Test encoding detection
+        working-directory: functions/gdrive-sync
+        run: node --test encoding.test.js
+
       - name: Check script syntax
         run: node --check scripts/generate-refresh-token.js
 

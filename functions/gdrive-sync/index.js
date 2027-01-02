@@ -7,7 +7,7 @@ const path = require('path')
 const os = require('os')
 const axios = require('axios')
 const { deploy } = require('firebase-tools')
-const jschardet = require('jschardet')
+const { detectEncodingToConvert } = require('./encoding')
 const iconv = require('iconv-lite')
 
 const { onRequest } = require('firebase-functions/v2/https')
@@ -489,10 +489,10 @@ async function downloadDirectory(drive, folderId, destPath, context) {
 
           const fileExt = path.extname(file.name).toLowerCase()
           if (TEXT_FILE_EXTENSIONS.includes(fileExt)) {
-            const detected = jschardet.detect(fileBuffer)
-            if (detected && detected.confidence > 0.8 && detected.encoding.toUpperCase() !== 'UTF-8') {
-              console.log(`  -> Detected encoding: ${detected.encoding}. Converting to UTF-8.`)
-              let utf8String = iconv.decode(fileBuffer, detected.encoding)
+            const sourceEncoding = detectEncodingToConvert(fileBuffer)
+            if (sourceEncoding) {
+              console.log(`  -> Detected encoding: ${sourceEncoding}. Converting to UTF-8.`)
+              let utf8String = iconv.decode(fileBuffer, sourceEncoding)
 
               // HTMLファイルの場合、metaタグのcharsetも書き換える
               if (fileExt === '.html' || fileExt === '.htm') {
